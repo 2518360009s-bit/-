@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>婷婷专属浪漫生日宇宙</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap');
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      font-family: "ZCOOL KuaiLe", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at top, #ff8fc7 0%, #ffb7da 35%, #ffdff1 70%, #fff5fb 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 700px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(12px);
+      border-radius: 30px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(255, 105, 180, 0.3);
+      animation: float 3s ease-in-out infinite;
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: 42px;
+      color: #ff2d75;
+      margin-bottom: 20px;
+      animation: glow 2s infinite alternate;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      color: #ff4f93;
+      margin-bottom: 25px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.9;
+      color: #ffffff;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+
+    .love {
+      margin-top: 25px;
+      font-size: 26px;
+      color: #fff;
+      animation: heartbeat 1.2s infinite;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 16px;
+      color: white;
+      opacity: 0.9;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #ff4d94;
+      }
+      to {
+        text-shadow: 0 0 25px #ff0066;
+      }
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.1); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.8);
+      font-size: 20px;
+      animation: fall linear infinite;
+      top: -10%;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff4d94, #ff85b3);
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 5px 15px rgba(255,77,148,0.4);
+    }
+
+    button:hover {
+      transform: scale(1.08);
+    }
+
+    .hidden-message {
+      display: none;
+      margin-top: 25px;
+      font-size: 20px;
+      color: #fff;
+      animation: fadeIn 2s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="stars"></div>
+
+  <div class="card">
+    <div style="font-size:18px;color:white;margin-bottom:10px;">✨ Love Loading... 100% ✨</div>
+    <h1>🎂 婷婷公主生日快乐 🎂</h1>
+    <div class="subtitle">专属于婷婷的浪漫宇宙 💖</div>
+
+    <p>
+      婷婷，今天是属于你的特别日子。<br><br>
+      遇见你之后，我才知道原来真的会有人，
+      让平凡的生活变得闪闪发光。✨<br><br>
+      你的笑容、你的声音、你的温柔，
+      都偷偷住进了我的心里。<br><br>
+      希望未来很多很多年，
+      我都还能陪你过生日，陪你看烟花，
+      陪你吹晚风，陪你吃很多好吃的，
+      陪你把普通的日子过成最浪漫的童话。💫
+      <br><br>
+      以后不止今天爱你，
+      而是每一天都会比昨天更喜欢你一点。❤️
+    </p>
+
+    <div class="love">💗 我会一直喜欢婷婷 💗</div>
+
+    <button onclick="showMessage()">点开惊喜 🎁</button>
+
+    <div class="hidden-message" id="msg">
+      ✨ 系统通知 ✨<br>
+      婷婷已被永久加入“特别偏爱名单” ❤️
+    </div>
+
+    <div class="footer">
+      🌸 From：全世界最喜欢婷婷的人 🌸<br><br>
+      💌 “婷婷永远是例外，也是偏爱。”
+    </div>
+  </div>
+
+  <script>
+    function showMessage() {
+      document.getElementById('msg').style.display = 'block';
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+      heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 250);
+  </script>
+
+</body>
+</html>
